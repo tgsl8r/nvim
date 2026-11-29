@@ -38,6 +38,7 @@ require("conform").setup({
         c = { "clang-format" },
         cpp = { "clang-format" },
         cmake = { "gersemi" },
+        rust = { "rustfmt" },
         sh = { "shfmt" },
         bash = { "shfmt" },
     },
