@@ -31,3 +31,8 @@ overseer.setup({
         },
     },
 })
+
+-- Use build component defined above
+overseer.add_template_hook({ module = "^cargo$" }, function(task_defn)
+    task_defn.components = { "build" }
+end)
