@@ -5,6 +5,10 @@ How to write, build, run, debug and test C/C++ CMake projects in this config.
 `<leader>` is **Space**. Press `<leader>` and wait to see every group in
 which-key; `<leader>sk` searches all keymaps.
 
+The `<leader>r` build/run binds follow the nearest `CMakeLists.txt` or
+`Cargo.toml`, so the same keys also drive Rust projects (see
+[rust.md](rust.md)).
+
 ## The pieces
 
 | Plugin       | Job                                                                 |
