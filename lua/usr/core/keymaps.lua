@@ -19,6 +19,11 @@ local diagnostic_goto = function(next, severity)
     end
 end
 
+-- Helper for build/run binds; required lazily so plugins needn't be loaded yet
+local build_action = function(action)
+    return function() require("usr.plugins.build.dispatch").action(action)() end
+end
+
 --- bindings ---
 --- DECLARE THEM.
 local bindings = {
@@ -348,19 +353,20 @@ local bindings = {
     { "<leader>to", function() require("neotest").output_panel.toggle() end,       desc = "Toggle test output" },
     { "<leader>td", function() require("neotest").run.run({ strategy = "dap" }) end, desc = "Debug nearest test" },
 
-    -- Run / build (cmake-tools + overseer)
-    { "<leader>rb", "<cmd>CMakeBuild<cr>",              desc = "CMake Build" },
-    { "<leader>rB", "<cmd>CMakeBuild!<cr>",             desc = "CMake Clean + Build" },
-    { "<leader>rf", "<cmd>CMakeBuildCurrentFile<cr>",   desc = "CMake Build Current File" },
-    { "<leader>rr", "<cmd>CMakeRun<cr>",                desc = "CMake Run" },
-    { "<leader>rd", "<cmd>CMakeDebug<cr>",              desc = "CMake Debug" },
-    { "<leader>rg", "<cmd>CMakeGenerate<cr>",           desc = "CMake Generate" },
-    { "<leader>rc", "<cmd>CMakeClean<cr>",              desc = "CMake Clean" },
-    { "<leader>rt", "<cmd>CMakeSelectBuildTarget<cr>",  desc = "CMake Select Build Target" },
-    { "<leader>rT", "<cmd>CMakeSelectLaunchTarget<cr>", desc = "CMake Select Launch Target" },
-    { "<leader>ry", "<cmd>CMakeSelectBuildType<cr>",    desc = "CMake Select Build Type" },
-    { "<leader>ra", "<cmd>CMakeLaunchArgs<cr>",         desc = "CMake Launch Args" },
-    { "<leader>rs", "<cmd>CMakeStopExecutor<cr>",       desc = "CMake Stop Build" },
+    -- Run / build: dispatched to cmake-tools or cargo by the nearest
+    -- CMakeLists.txt / Cargo.toml (see usr/plugins/build/dispatch.lua)
+    { "<leader>rb", build_action("build"),                desc = "Build" },
+    { "<leader>rB", build_action("clean_build"),          desc = "Clean + Build" },
+    { "<leader>rf", build_action("build_file"),           desc = "Build Current File" },
+    { "<leader>rr", build_action("run"),                  desc = "Run" },
+    { "<leader>rd", build_action("debug"),                desc = "Debug" },
+    { "<leader>rg", build_action("generate"),             desc = "Generate (CMake)" },
+    { "<leader>rc", build_action("clean"),                desc = "Clean" },
+    { "<leader>rt", build_action("select_build_target"),  desc = "Select Build Target" },
+    { "<leader>rT", build_action("select_launch_target"), desc = "Select Launch Target" },
+    { "<leader>ry", build_action("select_build_type"),    desc = "Select Build Type" },
+    { "<leader>ra", build_action("launch_args"),          desc = "Launch Args" },
+    { "<leader>rs", build_action("stop"),                 desc = "Stop Build/Run" },
     { "<leader>ro", "<cmd>OverseerToggle<cr>",          desc = "Overseer Task List" },
     { "<leader>rO", "<cmd>OverseerRun<cr>",             desc = "Overseer Run Task" },
 
