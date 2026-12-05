@@ -24,6 +24,8 @@ local neotest_jest = require("neotest-jest")
 -- Gates itself on vitest appearing in package.json deps, so it won't
 -- collide with the jest adapter above
 local neotest_vitest = require("neotest-vitest")
+-- Loading this also makes rustaceanvim route test runnables to neotest
+local neotest_rust = require("rustaceanvim.neotest")
 
 neotest.setup({
 	adapters = {
@@ -32,6 +34,7 @@ neotest.setup({
             extra_args = { "--output-on-failure" },
             dap_adapter = "codelldb",
         }),
+        neotest_rust,
         neotest_python({
             dap = { justMyCode = true },
             args = { "-s", "-v", "--log-level", "DEBUG" },

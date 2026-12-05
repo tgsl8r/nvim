@@ -54,6 +54,23 @@ local filetype_configs = {
         },
     },
 
+    -- Rust
+    {
+        pattern = "rust",
+        opts = {},
+        keymaps = {
+            { "n", "<leader>R",  "<cmd>RustLsp run<cr>",                     "Run Target Under Cursor (Rust)" },
+            { "n", "K",          "<cmd>RustLsp hover actions<cr>",           "Hover (with actions)" },
+            { "n", "<leader>cK", "<cmd>RustLsp hover actions<cr>",           "Hover (with actions)" },
+            { "n", "<leader>ca", "<cmd>RustLsp codeAction<cr>",              "Code Actions (grouped)" },
+            { "n", "<leader>cm", "<cmd>RustLsp expandMacro<cr>",             "Expand Macro" },
+            { "n", "<leader>ce", "<cmd>RustLsp explainError current<cr>",    "Explain Error" },
+            { "n", "<leader>cE", "<cmd>RustLsp renderDiagnostic current<cr>", "Render Diagnostic (cargo style)" },
+            { "n", "<leader>cC", "<cmd>RustLsp openCargo<cr>",               "Open Cargo.toml" },
+            { "n", "<leader>cp", "<cmd>RustLsp parentModule<cr>",            "Parent Module" },
+        },
+    },
+
     -- Makefiles
     {
         pattern = "make",
