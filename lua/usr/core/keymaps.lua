@@ -414,6 +414,22 @@ Snacks.toggle.dim():map("<leader>uD")
 Snacks.toggle.animate():map("<leader>ua")
 Snacks.toggle.indent():map("<leader>ug")
 Snacks.toggle.scroll():map("<leader>uS")
+Snacks.toggle.new({
+    id = "autoformat",
+    name = "Format on Save (global)",
+    get = function() return vim.g.autoformat ~= false end,
+    set = function(state) vim.g.autoformat = state end,
+}):map("<leader>uf")
+Snacks.toggle.new({
+    id = "autoformat_buffer",
+    name = "Format on Save (buffer)",
+    get = function()
+        local b = vim.b.autoformat
+        if b == nil then return vim.g.autoformat ~= false end
+        return b
+    end,
+    set = function(state) vim.b.autoformat = state end,
+}):map("<leader>uF")
 Snacks.toggle.profiler():map("<leader>dpp")
 Snacks.toggle.profiler_highlights():map("<leader>dph")
 
