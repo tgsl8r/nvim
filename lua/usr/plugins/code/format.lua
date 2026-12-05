@@ -43,6 +43,14 @@ require("conform").setup({
         bash = { "shfmt" },
     },
     default_format_opts = { lsp_format = "fallback" },
-    -- TODO: Format on save?
-    -- format_on_save = { timeout_ms = 1000, lsp_format = "fallback" },
+    format_on_save = function(bufnr)
+        local enabled = vim.b[bufnr].autoformat
+        if enabled == nil then
+            enabled = vim.g.autoformat
+        end
+        if enabled == false then
+            return
+        end
+        return { timeout_ms = 1000 }
+    end,
 })
