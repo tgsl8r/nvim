@@ -43,7 +43,7 @@ vim.cmd("set whichwrap+=<,>,[,],h,l") -- Actions that can wrap lines
 vim.cmd([[set iskeyword+=-]]) -- Characters that can be in words
 
 --- Spellcheck language
-vim.opt.spelllang = { "en" }
+vim.opt.spelllang = { "en_gb" }
 
 -- Search settings
 vim.opt.hlsearch = true
