@@ -42,6 +42,9 @@ require("conform").setup({
         sh = { "shfmt" },
         bash = { "shfmt" },
     },
+    formatters = {
+        rustfmt = { prepend_args = { "+nightly" } },
+    },
     default_format_opts = { lsp_format = "fallback" },
     format_on_save = function(bufnr)
         local enabled = vim.b[bufnr].autoformat
