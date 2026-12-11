@@ -41,8 +41,27 @@ bamboo.setup({
     },
 })
 
+-- Shared light/dark mode with the terminal (dotfiles: ~/.local/bin/theme).
+-- Without that script or its state file this is a no-op.
+local theme_cmd = vim.fn.expand("~/.local/bin/theme")
+local mode_file = io.open((vim.env.XDG_STATE_HOME or vim.fn.expand("~/.local/state")) .. "/theme/mode")
+if mode_file then
+    vim.o.background = mode_file:read("*l") == "light" and "light" or "dark"
+    mode_file:close()
+end
+
 -- Set bamboo as default
 bamboo.load()
+
+-- When 'background' changes here (e.g. <leader>ub), switch foot and other neovims too.
+vim.api.nvim_create_autocmd("OptionSet", {
+    pattern = "background",
+    callback = function()
+        if vim.v.vim_did_enter == 1 and vim.fn.executable(theme_cmd) == 1 then
+            vim.system({ theme_cmd, vim.o.background })
+        end
+    end,
+})
 
 -- Or set default colourscheme with vim --
 -- local colorscheme = "gruvbox-flat"
