@@ -26,28 +26,87 @@ vim.pack.add({
 -- Configure and setup
 ------------------------------------------------------------
 
-require('mason-nvim-dap').setup({
-    automatic_installation = true,
-    ensure_installed = adapters,
-    handlers = {
-        function(config)
-            -- Default adapter config
-            require('mason-nvim-dap').default_setup(config)
-        end,
-        -- Custom config
-        -- python = function(config)
-        --     config.adapters = {
-        --      type = "executable",
-        --      command = "/usr/bin/python3",
-        --      args = {
-        --       "-m",
-        --       "debugpy.adapter",
-        --      },
-        --     }
-        --     require('mason-nvim-dap').default_setup(config)
-        -- end,
-    },
-})
+local dap = require("dap")
+
+if not vim.env.NVIM_NO_MASON then
+    require('mason-nvim-dap').setup({
+        automatic_installation = true,
+        ensure_installed = adapters,
+        handlers = {
+            function(config)
+                -- Default adapter config
+                require('mason-nvim-dap').default_setup(config)
+            end,
+            -- Custom config
+            -- python = function(config)
+            --     config.adapters = {
+            --      type = "executable",
+            --      command = "/usr/bin/python3",
+            --      args = {
+            --       "-m",
+            --       "debugpy.adapter",
+            --      },
+            --     }
+            --     require('mason-nvim-dap').default_setup(config)
+            -- end,
+        },
+    })
+else
+    -- Adapters come from PATH (Nix), defined as mason-nvim-dap would.
+    -- bash and haskell have no Nix-provided adapter.
+    if vim.fn.executable("codelldb") == 1 then
+        dap.adapters.codelldb = {
+            type = "server",
+            port = "${port}",
+            executable = { command = "codelldb", args = { "--port", "${port}" } },
+        }
+        local program = function()
+            return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
+        end
+        local codelldb = {
+            {
+                name = "LLDB: Launch",
+                type = "codelldb",
+                request = "launch",
+                program = program,
+                cwd = "${workspaceFolder}",
+                stopOnEntry = false,
+                args = {},
+                console = "integratedTerminal",
+            },
+            {
+                name = "LLDB: Launch (args)",
+                type = "codelldb",
+                request = "launch",
+                program = program,
+                cwd = "${workspaceFolder}",
+                stopOnEntry = false,
+                args = function()
+                    return vim.split(vim.fn.input("Args: "), " +", { trimempty = true })
+                end,
+                console = "integratedTerminal",
+            },
+        }
+        for _, ft in ipairs({ "c", "cpp", "rust", "swift", "zig" }) do
+            dap.configurations[ft] = vim.list_extend(dap.configurations[ft] or {}, codelldb)
+        end
+    end
+
+    if vim.fn.executable("debugpy-adapter") == 1 then
+        dap.adapters.python = { type = "executable", command = "debugpy-adapter" }
+        local venv = os.getenv("VIRTUAL_ENV") or os.getenv("CONDA_PREFIX")
+        dap.configurations.python = vim.list_extend(dap.configurations.python or {}, {
+            {
+                type = "python",
+                request = "launch",
+                name = "Python: Launch file",
+                program = "${file}",
+                pythonPath = venv and venv .. "/bin/python" or nil,
+                console = "integratedTerminal",
+            },
+        })
+    end
+end
 
 ------------------------------------------------------------
 -- JavaScript / TypeScript (vscode-js-debug)
