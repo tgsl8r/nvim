@@ -41,9 +41,9 @@ bamboo.setup({
     },
 })
 
--- Shared light/dark mode with the terminal (dotfiles: ~/.local/bin/theme).
+-- Shared light/dark mode with the terminal
 -- Without that script or its state file this is a no-op.
-local theme_cmd = vim.fn.expand("~/.local/bin/theme")
+local theme_cmd = vim.fn.exepath("theme")
 local mode_file = io.open((vim.env.XDG_STATE_HOME or vim.fn.expand("~/.local/state")) .. "/theme/mode")
 if mode_file then
     vim.o.background = mode_file:read("*l") == "light" and "light" or "dark"
