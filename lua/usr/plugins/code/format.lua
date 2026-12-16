@@ -6,7 +6,7 @@
 ------------------------------------------------------------
 
 vim.pack.add({
-    { src = "git@github.com:stevearc/conform.nvim" },
+    { src = "https://github.com/stevearc/conform.nvim" },
 })
 
 ------------------------------------------------------------

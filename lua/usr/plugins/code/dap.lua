@@ -18,8 +18,8 @@ local adapters = {
 ------------------------------------------------------------
 
 vim.pack.add({
-    { src = "git@github.com:mfussenegger/nvim-dap" },
-    { src = "git@github.com:jay-babu/mason-nvim-dap.nvim" },
+    { src = "https://github.com/mfussenegger/nvim-dap" },
+    { src = "https://github.com/jay-babu/mason-nvim-dap.nvim" },
 })
 
 ------------------------------------------------------------

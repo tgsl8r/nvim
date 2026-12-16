@@ -51,11 +51,11 @@ local servers = {
 ------------------------------------------------------------
 
 vim.pack.add({
-    { src = "git@github.com:neovim/nvim-lspconfig" },
-    { src = "git@github.com:williamboman/mason.nvim" },
-    { src = "git@github.com:williamboman/mason-lspconfig.nvim" },
-    { src = "git@github.com:WhoIsSethDaniel/mason-tool-installer.nvim" },
-    { src = "git@github.com:b0o/SchemaStore.nvim" },
+    { src = "https://github.com/neovim/nvim-lspconfig" },
+    { src = "https://github.com/williamboman/mason.nvim" },
+    { src = "https://github.com/williamboman/mason-lspconfig.nvim" },
+    { src = "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim" },
+    { src = "https://github.com/b0o/SchemaStore.nvim" },
 })
 
 ------------------------------------------------------------

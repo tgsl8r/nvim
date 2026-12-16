@@ -8,7 +8,7 @@
 ------------------------------------------------------------
 
 vim.pack.add({
-    { src = "git@github.com:mrcjkb/rustaceanvim", version = vim.version.range("^9") },
+    { src = "https://github.com/mrcjkb/rustaceanvim", version = vim.version.range("^9") },
 })
 
 ------------------------------------------------------------
