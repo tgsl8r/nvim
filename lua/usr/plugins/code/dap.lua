@@ -55,8 +55,6 @@ require('mason-nvim-dap').setup({
 -- mason-nvim-dap knows how to *install* js-debug-adapter but ships no adapter
 -- or configuration mapping for it, so define them here.
 
-local dap = require("dap")
-
 for _, kind in ipairs({ "node", "chrome", "msedge" }) do
     local pwa = "pwa-" .. kind
 
@@ -65,7 +63,7 @@ for _, kind in ipairs({ "node", "chrome", "msedge" }) do
         host = "localhost",
         port = "${port}",
         executable = {
-            command = "js-debug-adapter", -- mason puts this on PATH
+            command = "js-debug-adapter", -- on PATH from mason or Nix
             args = { "${port}" },
         },
     }
