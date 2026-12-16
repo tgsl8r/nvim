@@ -33,5 +33,5 @@ vim.g.rustaceanvim = {
             },
         },
     },
-    -- dap: codelldb is auto-detected from Mason (installed via dap.lua)
+    -- dap: codelldb is auto-detected from PATH (Nix) or Mason (installed via dap.lua)
 }
