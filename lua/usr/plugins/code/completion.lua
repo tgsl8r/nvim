@@ -10,12 +10,12 @@ BLINK_RELEASE = "v1.8.0"
 
 vim.pack.add({
     {
-        src = "git@github.com:Saghen/blink.cmp",
+        src = "https://github.com/Saghen/blink.cmp",
         version = BLINK_RELEASE,
     },
-    { src = "git@github.com:rafamadriz/friendly-snippets" },
-    { src = "git@github.com:MahanRahmati/blink-nerdfont.nvim" },
-    { src = "git@github.com:moyiz/blink-emoji.nvim" },
+    { src = "https://github.com/rafamadriz/friendly-snippets" },
+    { src = "https://github.com/MahanRahmati/blink-nerdfont.nvim" },
+    { src = "https://github.com/moyiz/blink-emoji.nvim" },
 })
 
 ------------------------------------------------------------

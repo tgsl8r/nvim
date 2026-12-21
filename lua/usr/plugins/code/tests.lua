@@ -6,11 +6,11 @@
 ------------------------------------------------------------
 
 vim.pack.add({
-	{ src = "git@github.com:nvim-neotest/neotest" },
-	{ src = "git@github.com:orjangj/neotest-ctest" },
-	{ src = "git@github.com:nvim-neotest/neotest-python" },
-	{ src = "git@github.com:nvim-neotest/neotest-jest" },
-	{ src = "git@github.com:marilari88/neotest-vitest" },
+	{ src = "https://github.com/nvim-neotest/neotest" },
+	{ src = "https://github.com/orjangj/neotest-ctest" },
+	{ src = "https://github.com/nvim-neotest/neotest-python" },
+	{ src = "https://github.com/nvim-neotest/neotest-jest" },
+	{ src = "https://github.com/marilari88/neotest-vitest" },
 })
 
 ------------------------------------------------------------
